@@ -46,7 +46,7 @@ export default function App() {
           </Suspense>
         )}
         <QrGift />
-        <footer className="px-6 pb-24 pt-8 text-center font-script text-3xl text-primary">
+        <footer className="on-dark relative isolate overflow-hidden px-6 pb-24 pt-10 text-center font-script text-3xl text-primary">
           {wedding.bride.name} &amp; {wedding.groom.name}
         </footer>
       </main>

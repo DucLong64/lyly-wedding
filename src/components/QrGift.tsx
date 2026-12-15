@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { wedding } from "../config/wedding";
+import { Corners } from "./Decor";
 import { useReveal } from "../lib/useReveal";
 
 async function copyText(text: string): Promise<boolean> {
@@ -32,7 +33,8 @@ export function QrGift() {
   };
 
   return (
-    <section ref={ref} className="reveal px-6 py-16 text-center">
+    <section ref={ref} className="reveal relative isolate overflow-hidden px-6 py-16 text-center">
+      <Corners flip />
       <h2 className="font-script text-4xl text-primary">Mừng cưới</h2>
       <p className="mx-auto mt-2 max-w-xs text-muted italic">Sự hiện diện của bạn là niềm vui lớn nhất. Nếu muốn gửi lời chúc qua quà mừng, bạn có thể quét mã dưới đây.</p>
       <img src={g.qrImage} alt={`Mã QR chuyển khoản mừng cưới tới ${g.accountName}`} width={600} height={600}

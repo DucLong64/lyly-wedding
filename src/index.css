@@ -20,13 +20,25 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper, #f7faf6);
-  color: var(--ink, #1f3a2a);
+  background: var(--paper, #faf8f2);
+  color: var(--ink, #15291f);
   font-family: var(--font-serif, Georgia, serif);
   font-size: 18px;
   line-height: 1.6;
 }
 body.locked { overflow: hidden; }
+
+/* Khối nền xanh rừng: đảo các token màu trong phạm vi này */
+.on-dark {
+  --paper: var(--dark-paper); --mist: var(--dark-mist); --sky: var(--dark-sky);
+  --primary: var(--dark-primary); --ink: var(--dark-ink); --muted: var(--dark-muted);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+/* Chữ viết tay nét mảnh: làm dày nét + quầng sáng nhẹ để nổi trên nền tối */
+.on-dark .font-script { -webkit-text-stroke: .6px currentColor; text-shadow: 0 0 12px rgb(224 245 229 / .35); }
+.on-dark { -webkit-font-smoothing: auto; }
 
 /* Hiệu ứng hiện dần khi cuộn (CSS thuần) */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
@@ -40,4 +52,24 @@ body.locked { overflow: hidden; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .floaty { animation: none; }
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Hoa lá chuyển động: chỉ transform/opacity, tắt hẳn khi prefers-reduced-motion */
+@keyframes sway { from { transform: rotate(-3.5deg) } to { transform: rotate(3.5deg) } }
+.sway { transform-origin: 50% 100%; animation: sway var(--d, 6s) ease-in-out infinite alternate; }
+
+@keyframes bloom { 0%, 100% { transform: scale(1) rotate(0deg) } 50% { transform: scale(1.08) rotate(14deg) } }
+.bloom { animation: bloom 9s ease-in-out infinite; }
+
+@keyframes fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0 }
+  10% { opacity: .85 }
+  90% { opacity: .6 }
+  100% { transform: translate3d(var(--x, 30px), 108vh, 0) rotate(var(--rot, 300deg)); opacity: 0 }
+}
+.petal { position: absolute; top: 0; animation: fall 15s linear infinite; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sway, .bloom { animation: none; }
+  .petal { display: none; }
 }

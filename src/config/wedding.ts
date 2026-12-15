@@ -101,14 +101,26 @@ export const wedding = {
     accountNumber: "0000000000",
   },
 
-  /** Theme tokens → CSS variables (xem applyTheme trong src/lib/theme.ts). Tông xanh lá. */
+  /**
+   * Theme tokens → CSS variables (xem src/lib/theme.ts).
+   * Mặc định: nền trắng sữa + chữ/nút xanh rừng sâu. Các khối gắn class "on-dark"
+   * (intro, Cô dâu & Chú rể, footer) đảo sang bộ `dark` bên dưới.
+   */
   theme: {
-    paper: "#f7faf6", // nền
-    mist: "#e8f0e6", // nền phụ
-    sky: "#a9c9ae", // điểm nhấn nhạt
-    primary: "#3f6b4e", // xanh lá chính
-    ink: "#1f3a2a", // chữ đậm
-    muted: "#4f6a58", // chữ phụ
+    paper: "#faf8f2", // nền chính: trắng sữa
+    mist: "#f0eee3", // nền phụ: kem nhạt
+    sky: "#b7c9b6", // viền, họa tiết nhạt
+    primary: "#1f4a36", // xanh rừng sâu (tiêu đề, nút)
+    ink: "#15291f", // chữ chính
+    muted: "#4d6455", // chữ phụ
+    dark: {
+      paper: "#0e2118",
+      mist: "#153126",
+      sky: "#78a88c",
+      primary: "#e0f5e5", // mint rất sáng để chữ nổi trên nền xanh rừng
+      ink: "#ffffff",
+      muted: "#e6f0e9",
+    },
     fontScript: "'Great Vibes', cursive",
     fontSerif: "'Cormorant Garamond', Georgia, serif",
   },

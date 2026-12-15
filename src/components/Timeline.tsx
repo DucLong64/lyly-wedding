@@ -1,4 +1,5 @@
 import { wedding } from "../config/wedding";
+import { Corners } from "./Decor";
 import { useReveal } from "../lib/useReveal";
 
 function Item({ i, s }: { i: number; s: (typeof wedding.story)[number] }) {
@@ -16,7 +17,8 @@ function Item({ i, s }: { i: number; s: (typeof wedding.story)[number] }) {
 
 export function Timeline() {
   return (
-    <section className="bg-mist px-6 py-16">
+    <section className="relative isolate overflow-hidden bg-mist px-6 py-16">
+      <Corners />
       <h2 className="text-center font-script text-4xl text-primary">Chuyện của chúng mình</h2>
       <ol className="mx-auto mt-10 max-w-sm border-l border-sky">
         {wedding.story.map((s, i) => <Item key={s.title} i={i} s={s} />)}

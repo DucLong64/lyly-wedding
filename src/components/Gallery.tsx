@@ -24,7 +24,7 @@ function Lightbox({ index, onClose, onNav }: { index: number; onClose: () => voi
   }, [onClose, onNav]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Xem ảnh" className="fixed inset-0 z-50 flex items-center justify-center bg-ink/95"
+    <div role="dialog" aria-modal="true" aria-label="Xem ảnh" className="fixed inset-0 z-50 flex items-center justify-center bg-black/95"
       onClick={onClose}
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -35,10 +35,10 @@ function Lightbox({ index, onClose, onNav }: { index: number; onClose: () => voi
       }}>
       <img key={p.name} src={biggest(p)} srcSet={srcset(p)} sizes="100vw" alt={`Ảnh cưới ${index + 1}/${manifest.length}`}
         className="max-h-[88svh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
-      <button ref={closeBtn} onClick={onClose} aria-label="Đóng" className="absolute right-3 top-3 size-12 text-3xl text-paper">×</button>
-      <button onClick={(e) => { e.stopPropagation(); onNav(-1); }} aria-label="Ảnh trước" className="absolute left-1 top-1/2 size-12 -translate-y-1/2 text-4xl text-paper">‹</button>
-      <button onClick={(e) => { e.stopPropagation(); onNav(1); }} aria-label="Ảnh sau" className="absolute right-1 top-1/2 size-12 -translate-y-1/2 text-4xl text-paper">›</button>
-      <p className="absolute bottom-4 text-sm text-paper/80">{index + 1} / {manifest.length}</p>
+      <button ref={closeBtn} onClick={onClose} aria-label="Đóng" className="absolute right-3 top-3 size-12 text-3xl text-white">×</button>
+      <button onClick={(e) => { e.stopPropagation(); onNav(-1); }} aria-label="Ảnh trước" className="absolute left-1 top-1/2 size-12 -translate-y-1/2 text-4xl text-white">‹</button>
+      <button onClick={(e) => { e.stopPropagation(); onNav(1); }} aria-label="Ảnh sau" className="absolute right-1 top-1/2 size-12 -translate-y-1/2 text-4xl text-white">›</button>
+      <p className="absolute bottom-4 text-sm text-white/80">{index + 1} / {manifest.length}</p>
     </div>
   );
 }

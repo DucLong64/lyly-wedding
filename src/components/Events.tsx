@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { wedding, type WeddingEvent } from "../config/wedding";
+import { Corners } from "./Decor";
 import { useReveal } from "../lib/useReveal";
 
 const mapsLink = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -35,7 +36,8 @@ function EventCard({ e }: { e: WeddingEvent }) {
 
 export function Events() {
   return (
-    <section className="px-6 py-16">
+    <section className="relative isolate overflow-hidden px-6 py-16">
+      <Corners flip />
       <h2 className="text-center font-script text-4xl text-primary">Thời gian &amp; Địa điểm</h2>
       <div className="mx-auto mt-8 grid max-w-md gap-6">
         {wedding.events.map((e) => <EventCard key={e.id} e={e} />)}

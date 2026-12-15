@@ -10,6 +10,7 @@ export function applyTheme(): void {
   s.setProperty("--primary", t.primary);
   s.setProperty("--ink", t.ink);
   s.setProperty("--muted", t.muted);
+  for (const k of ["paper", "mist", "sky", "primary", "ink", "muted"] as const) s.setProperty(`--dark-${k}`, t.dark[k]);
   s.setProperty("--font-script", t.fontScript);
   s.setProperty("--font-serif", t.fontSerif);
 }
