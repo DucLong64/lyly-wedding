@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lyly-wedding",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Worker chạy trước chỉ với "/" (chèn OG) và /api/*; mọi asset khác phục vụ thẳng, không tốn CPU Worker
+    "run_worker_first": ["/", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lyly-wedding",
+      // Thay bằng id thật sau khi chạy: npx wrangler d1 create lyly-wedding
+      "database_id": "c5514713-e65c-446e-8868-34892e76472e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": false }
+}
