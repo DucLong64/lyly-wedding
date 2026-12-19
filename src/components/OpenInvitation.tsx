@@ -33,7 +33,7 @@ export function OpenInvitation({ onOpen, onDone }: { onOpen: () => void; onDone:
         <Flower className="absolute bottom-24 left-6 size-14 text-primary opacity-35" delay={3} />
       </Decor>
       <Petals />
-      <p className="tracking-[.35em] text-sm uppercase text-muted">Thiệp mời</p>
+      <p className="pl-[.35em] tracking-[.35em] text-sm uppercase text-muted">Thiệp mời</p>
       <Monogram size={170} />
       <h1 className="font-script text-5xl leading-tight text-primary">
         <span className="block whitespace-nowrap">{wedding.bride.name}</span>
